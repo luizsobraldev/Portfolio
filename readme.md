@@ -4,15 +4,14 @@ O site foi desenvolvido utilizando tecnologias modernas para demonstrar minhas h
 
 - **HTML & CSS**: Estruturação e estilização responsiva do site.
 - **JavaScript**: Implementação de interatividade e funcionalidades dinâmicas.
-- **Particles.js**: Para efeitos visuais interativos em algumas seções do site.
-- **FontAwesome**: Ícones estilizados para melhor design visual.
+- **Animações em CSS**: Fundo animado, marquees e transições sem bibliotecas externas.
 
 ## Características do Site
 
 ### Design e Usabilidade
 
 - **Design Responsivo**: Adaptável a diversos dispositivos, garantindo uma experiência consistente.
-- **Animações Interativas**: Uso do Particles.js para proporcionar efeitos visuais modernos.
+- **Animações Interativas**: Rolagem animada na seção de projetos e terminal clicável no retrato.
 
 ### Funcionalidades
 

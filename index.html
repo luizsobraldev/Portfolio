@@ -1,277 +1,664 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
   <head>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/png" href="./assets/images/favicon.png" />
-    <title>My portfolio</title>
-    <link rel="stylesheet" href="./css/index.css" />
+    <title>Luiz Sobral — Qualidade e Desenvolvimento de Software</title>
+    <meta
+      name="description"
+      content="Luiz Sobral, analista de testes em Recife. Automação, APIs e banco de dados, com projetos em TypeScript e React."
+    />
+    <meta property="og:title" content="Luiz Sobral — Qualidade e Desenvolvimento de Software" />
+    <meta
+      property="og:description"
+      content="Automação de testes, APIs e software de ponta a ponta."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
+
+    <!-- Aplica o tema antes do render para evitar flash -->
+    <script>
+      (function () {
+        var tema = "dark";
+        try {
+          tema = localStorage.getItem("theme") || "dark";
+        } catch (e) {}
+        document.documentElement.classList.add(tema, "js");
+      })();
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Asap:ital,wght@0,100..900;1,100..900&family=Inconsolata:wght@200..900&family=Maven+Pro:wght@400..900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400..700&family=Manrope:wght@300..800&display=swap"
       rel="stylesheet"
     />
-    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/stats.js/r17/Stats.min.js"></script>
+    <link rel="stylesheet" href="./css/index.css" />
   </head>
   <body>
-    <div id="particles-js"></div>
-    <header>
-      <div class="container">
-        <div class="intro">
-          <img src="./assets/images/eu.png" alt="imagem de uma pessoa" />
+    <!-- Sprite de ícones -->
+    <svg width="0" height="0" class="sprite" aria-hidden="true">
+      <defs>
+        <symbol id="i-github" viewBox="0 0 24 24">
+          <path
+            d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"
+          />
+          <path d="M9 18c-4.51 2-5-2-7-2" />
+        </symbol>
+        <symbol id="i-linkedin" viewBox="0 0 24 24">
+          <path
+            d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
+          />
+          <rect width="4" height="12" x="2" y="9" />
+          <circle cx="4" cy="4" r="2" />
+        </symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4" />
+          <path
+            d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+          />
+        </symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+        </symbol>
+        <symbol id="i-search" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24">
+          <path d="M7 17 17 7M8 7h9v9" />
+        </symbol>
+        <symbol id="i-branch" viewBox="0 0 24 24">
+          <circle cx="6" cy="5" r="2.5" />
+          <circle cx="6" cy="19" r="2.5" />
+          <circle cx="18" cy="7" r="2.5" />
+          <path d="M6 7.5v9M18 9.5c0 4-12 2-12 7" />
+        </symbol>
+        <symbol id="i-check" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="m8.5 12 2.5 2.5 4.5-5" />
+        </symbol>
+        <symbol id="i-up" viewBox="0 0 24 24">
+          <path d="M12 19V5M6 11l6-6 6 6" />
+        </symbol>
+      </defs>
+    </svg>
 
-          <h3>Hello World! Meu nome é <span>Luiz Sobral</span> e sou</h3>
-          <h1>Desenvolvedor <span>Fullstack</span></h1>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-          <p>
-            Gosto de transformar ideias e necessidades em aplicações que
-            realmente fazem a diferença. Desenvolvo sistemas com paixão e
-            criatividade, buscando sempre soluções práticas e inovadoras para
-            problemas complexos.
-          </p>
-        </div>
+    <div class="ambient" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
 
-        <div class="links">
-          <a>
-            <img src="./assets/icons/HTML.svg" alt="imagem do icone do html" />
-            <p>HTML</p>
-          </a>
-          <a>
-            <img src="./assets/icons/CSS.svg" alt="imagem do icone do css" />
-            <p>CSS</p>
-          </a>
-          <a>
-            <img
-              src="./assets/icons/JavaScript.svg"
-              alt="imagem do icone do Javascript"
-            />
-            <p>Javascript</p>
-          </a>
-
-          <a>
-            <img
-              src="./assets/icons/React.svg"
-              alt="imagem do icone do react"
-            />
-            <p>React</p>
-          </a>
-
-          <a>
-            <img
-              src="./assets/icons/Node.js.svg"
-              alt="imagem do icone do node"
-            />
-            <p>Node.js</p>
-          </a>
-          <a>
-            <img
-              src="./assets/icons/GitHub.svg"
-              alt="imagem do icone do github"
-            />
-            <p>GitHub</p>
-          </a>
-        </div>
-
-        <a href="#projects" class="vector">
-          <img src="./assets/icons/Vector.svg" alt="" />
+    <header class="site-header">
+      <nav class="nav" aria-label="Principal">
+        <a class="brand" href="#home">
+          <span class="brand-mark" aria-hidden="true">LS</span>
+          <span class="brand-name">Luiz Sobral</span>
         </a>
-      </div>
+
+        <div class="nav-links" id="nav-links">
+          <a href="#home" class="is-current">Home</a>
+          <a href="#sobre">Sobre</a>
+          <a href="#experiencia">Experiência</a>
+          <a href="#projetos">Projetos</a>
+          <a href="#stack">Stack</a>
+          <a class="nav-contact-mobile" href="#contato">Contato</a>
+        </div>
+
+        <div class="nav-actions">
+          <button type="button" class="search-btn" id="palette-open" aria-label="Pesquisar no site" aria-keyshortcuts="Control+K">
+            <svg class="icon"><use href="#i-search" /></svg>
+            <span class="search-label">Pesquisar</span>
+            <kbd>Ctrl K</kbd>
+          </button>
+          <button type="button" class="icon-btn" id="theme-toggle" aria-label="Alternar tema">
+            <svg class="icon icon-sun"><use href="#i-sun" /></svg>
+            <svg class="icon icon-moon"><use href="#i-moon" /></svg>
+          </button>
+          <a
+            class="icon-btn hide-sm"
+            href="https://github.com/LuizSobraldev"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+          >
+            <svg class="icon"><use href="#i-github" /></svg>
+          </a>
+          <a
+            class="icon-btn hide-sm"
+            href="https://www.linkedin.com/in/luiz-sobral-dev/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+          >
+            <svg class="icon"><use href="#i-linkedin" /></svg>
+          </a>
+          <a class="nav-cta" href="#contato">Contato</a>
+          <button
+            type="button"
+            class="icon-btn menu-btn"
+            id="menu-toggle"
+            aria-label="Abrir menu"
+            aria-expanded="false"
+            aria-controls="nav-links"
+          >
+            <svg class="icon"><use href="#i-menu" /></svg>
+          </button>
+        </div>
+      </nav>
     </header>
 
-    <section id="projects">
-      <div class="info">
-        <h3>Meu trabalho</h3>
-        <h2>Veja os projetos em destaque</h2>
-      </div>
+    <main id="conteudo">
+      <section class="hero" id="home">
+        <div class="silk" aria-hidden="true">
+          <span class="blob blob-1"></span>
+          <span class="blob blob-2"></span>
+          <span class="blob blob-3"></span>
+          <span class="blob blob-4"></span>
+          <span class="grain"></span>
+        </div>
+        <div class="hero-vignette" aria-hidden="true"></div>
+        <div class="hero-grid" aria-hidden="true"></div>
 
-      <div class="job">
-        <a
-          href="https://luizsobraldev.github.io/projeto-travelgram/"
-          target="_blank"
-          class="card"
-        >
-          <img
-            src="./assets/images/Thumbnail_Project-01.png"
-            alt="imagem de um projeto de rede social de viagens"
-          />
-
-          <h3>Travelgram</h3>
-          <p>
-            Rede social onde as pessoas mostram os registros de suas viagens
-            pelo mundo
+        <div class="hero-content">
+          <p class="hero-tag">{ QUALIDADE · AUTOMAÇÃO · SOFTWARE }<span class="cursor">_</span></p>
+          <h1>Luiz Sobral</h1>
+          <p class="hero-lead">
+            analista de testes na MV construindo
+            <strong>automações confiáveis e software de ponta a ponta</strong>, com
+            <span class="tech">Robot Framework</span>, <span class="tech">TypeScript</span> e
+            <span class="tech">React</span>.
           </p>
-        </a>
 
-        <a
-          href="https://luizsobraldev.github.io/projeto-portal-noticias/"
-          target="_blank"
-          class="card"
-        >
-          <img
-            src="./assets/images/Thumbnail_Project-02.png"
-            alt="imagem de um projeto de notícias de tecnologia"
-          />
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projetos">Ver projetos</a>
+            <a
+              class="btn btn-ghost"
+              href="https://github.com/LuizSobraldev"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg class="icon"><use href="#i-github" /></svg>
+              GitHub
+            </a>
+          </div>
 
-          <h3>Tech News</h3>
-          <p>Homepage de um portal de notícias sobre a área de tecnologia</p>
-        </a>
+          <dl class="hero-stats">
+            <div>
+              <dt>Experiência em tech</dt>
+              <dd class="accent" id="xp-tempo">1 <small>ano</small> 3 <small>meses</small></dd>
+            </div>
+            <div>
+              <dt>Projetos</dt>
+              <dd class="accent">7</dd>
+            </div>
+            <div>
+              <dt>Computação · Nova Roma</dt>
+              <dd>2027 <small>formatura</small></dd>
+            </div>
+            <div>
+              <dt>Recife, PE</dt>
+              <dd><span id="clock">--:--</span> <small>BRT</small></dd>
+            </div>
+          </dl>
+        </div>
+      </section>
 
-        <a
-          href="https://luizsobraldev.github.io/projeto-receita/"
-          target="_blank"
-          class="card"
-        >
-          <img
-            src="./assets/images/Thumbnail_Project-03.png"
-            alt="imagem de uma pagina de receita"
-          />
+      <div class="container">
+        <section class="stack reveal" id="stack" aria-label="Stack">
+          <p class="stack-title">{ STACK E FERRAMENTAS }<span class="cursor">_</span></p>
+          <div class="marquee fade-x" data-marquee>
+            <div class="marquee-track">
+              <ul class="marquee-group">
+                <li>TypeScript</li>
+                <li>React</li>
+                <li>Node.js</li>
+                <li>Python</li>
+                <li>Robot Framework</li>
+                <li>Selenium</li>
+                <li>Playwright</li>
+                <li>Oracle</li>
+                <li>MySQL</li>
+                <li>PostgreSQL</li>
+                <li>GitLab CI/CD</li>
+              </ul>
+            </div>
+          </div>
+        </section>
 
-          <h3>Página de receita</h3>
-          <p>Página com o passo a passo de uma receita para cupcakes</p>
-        </a>
-
-        <a
-          href="https://luizsobraldev.github.io/formulario-matricula/"
-          target="_blank"
-          class="card"
-        >
-          <img
-            class="form-img"
-            src="./assets/images/formulario.jpg"
-            alt="imagem de um formulario de matrícula para uma escola"
-          />
-
-          <h3>Formulário de matrícula</h3>
-          <p>
-            Formulário de matrícula online para escolas de educação infantil
+        <section class="statement" aria-label="Apresentação">
+          <p id="statement">
+            Antes de escrever código, procuro entender
+            <span class="grad">o fluxo,</span> as
+            <span class="grad">regras de negócio</span> e o
+            <span class="grad">impacto técnico</span> de cada mudança.
           </p>
-        </a>
+        </section>
 
-        <a
-          href="https://luizsobraldev.github.io/cardapio-hamburgueria/"
-          target="_blank"
-          class="card"
-        >
-          <img
-            class="burger-img"
-            src="./assets/images/dev-burger.jpg"
-            alt="imagem de um cardapio de um hamburgueria"
-          />
+        <section class="about" id="sobre">
+          <div class="eyebrow reveal">
+            <span class="eyebrow-mark" aria-hidden="true">_</span>
+            <h2>Sobre mim</h2>
+          </div>
 
-          <h3>Dev Burger</h3>
-          <p>Um sistema completo para pedidos online de uma hamburgueria</p>
-        </a>
+          <div class="about-grid">
+            <div class="portrait reveal">
+              <span class="corner corner-tl" aria-hidden="true"></span>
+              <span class="corner corner-br" aria-hidden="true"></span>
+              <button type="button" class="portrait-card" id="terminal" aria-label="Executar o próximo comando no terminal do retrato">
+                <img src="./assets/images/eu.png" alt="Retrato de Luiz Sobral" width="172" height="160" />
+                <span class="term" aria-live="polite">
+                  <span class="term-line"><b>$</b> <span id="term-cmd">whoami</span></span>
+                  <span class="term-out" id="term-out">luiz</span>
+                </span>
+              </button>
+              <p class="portrait-hint">{ CLIQUE PARA EXECUTAR }<span class="cursor">_</span></p>
+            </div>
 
-        <a
-          href="https://luizsobraldev.github.io/projeto-local-turistico/"
-          target="_blank"
-          class="card"
-        >
-          <img
-            src="./assets/images/Thumbnail_Project-06.png"
-            alt="imagem de um projeto de pagina de turismo"
-          />
+            <div class="about-text">
+              <div class="about-copy reveal">
+                <p>
+                  Sou Luiz, de Recife, e trabalho com tecnologia há
+                  <span id="xp-texto">1 ano e 3 meses</span>. Hoje atuo como Analista de Testes Júnior na MV, criando
+                  automações para aplicações web e APIs REST e validando regras
+                  de negócio direto no banco de dados.
+                </p>
+                <p>
+                  Gosto de entender o sistema inteiro, da tela até a persistência
+                  dos dados. Fora do trabalho, levo isso para o desenvolvimento: construí do
+                  zero um sistema completo que hoje está no ar.
+                </p>
+              </div>
+              <div class="now reveal">
+                <div>
+                  <h3>No dia a dia</h3>
+                  <ul>
+                    <li>Automação web e de APIs</li>
+                    <li>Testes funcionais e de regressão</li>
+                    <li>SQL em Oracle e MySQL</li>
+                  </ul>
+                </div>
+                <div>
+                  <h3>Nos projetos</h3>
+                  <ul>
+                    <li>Aplicações em React e TypeScript</li>
+                    <li>Banco e login com Supabase</li>
+                    <li>Testes de tela com Playwright</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
 
-          <h3>Página de turismo</h3>
-          <p>
-            Página com as principais informações para quem quer viajar para
-            Busan
-          </p>
-        </a>
+        <section class="experience" id="experiencia">
+          <div class="eyebrow reveal">
+            <span class="eyebrow-mark" aria-hidden="true">_</span>
+            <h2>Experiência</h2>
+          </div>
+
+          <ol class="xp-list">
+            <li class="xp reveal">
+              <p class="xp-date">jun 2026 — hoje</p>
+              <div>
+                <p class="badge"><span class="dot"></span>Atual</p>
+                <h3>Analista de Testes Júnior</h3>
+                <p class="xp-company">MV</p>
+                <ul class="xp-points">
+                  <li>Desenvolvimento e manutenção de automações para aplicações web e APIs REST</li>
+                  <li>Validação de regras de negócio e persistência de dados com SQL</li>
+                  <li>Versionamento e integração das automações em pipelines CI/CD</li>
+                </ul>
+                <ul class="chips">
+                  <li>Robot Framework</li>
+                  <li>Selenium</li>
+                  <li>Python</li>
+                  <li>Oracle</li>
+                  <li>MySQL</li>
+                  <li>GitLab</li>
+                </ul>
+              </div>
+            </li>
+            <li class="xp reveal">
+              <p class="xp-date">ago 2025 — mai 2026</p>
+              <div>
+                <h3>Analista de Testes</h3>
+                <p class="xp-company">MV · Estágio</p>
+                <ul class="xp-points">
+                  <li>Testes funcionais e de regressão em aplicações web e APIs</li>
+                  <li>Análise de requisitos e identificação de cenários críticos</li>
+                  <li>Documentação e gestão de casos de teste em Jira e TestLink</li>
+                </ul>
+                <ul class="chips">
+                  <li>Browser Library</li>
+                  <li>XPath</li>
+                  <li>CSS Selectors</li>
+                  <li>Jira</li>
+                  <li>TestLink</li>
+                  <li>DBeaver</li>
+                </ul>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <section class="work" id="projetos">
+          <div class="eyebrow reveal">
+            <span class="eyebrow-mark" aria-hidden="true">_</span>
+            <h2>Projetos em destaque</h2>
+          </div>
+
+          <div class="work-track" id="work-track">
+            <div class="work-stage">
+              <div class="work-rail" aria-label="Navegar pelos projetos" role="group">
+                <button type="button" class="is-active">01</button>
+                <button type="button">02</button>
+                <button type="button">03</button>
+                <button type="button">04</button>
+                <button type="button">05</button>
+                <button type="button">06</button>
+                <button type="button">07</button>
+              </div>
+
+              <div class="work-panel">
+                <article class="project is-active">
+                  <div class="project-info">
+                    <span class="project-index">_01</span>
+                    <h3>Gestão de Carteira</h3>
+                    <p class="project-kind">Sistema web completo</p>
+                    <p class="project-desc">
+                      Criado para a rotina da minha mãe, assessora de investimentos:
+                      carteira de clientes, rendimento comparado ao CDI, dados de
+                      mercado e agenda de contatos.
+                    </p>
+                    <ul class="chips">
+                      <li>React</li>
+                      <li>TypeScript</li>
+                      <li>Supabase</li>
+                      <li>PostgreSQL</li>
+                      <li>Playwright</li>
+                    </ul>
+                    <div class="project-links">
+                      <a href="https://gestao-de-carteira.luizsobraldev.workers.dev" target="_blank" rel="noopener noreferrer">Ver projeto <svg class="icon"><use href="#i-arrow" /></svg></a>
+                    </div>
+                  </div>
+                  <a class="browser" href="https://gestao-de-carteira.luizsobraldev.workers.dev" target="_blank" rel="noopener noreferrer" aria-label="Abrir Gestão de Carteira">
+                    <span class="browser-bar"><i></i><i></i><span>gestao-de-carteira</span></span>
+                    <img src="./assets/images/gestao-de-carteira.png" alt="Apresentação do sistema Gestão de Carteira" width="1200" height="630" loading="lazy" />
+                  </a>
+                  <span class="project-ghost" aria-hidden="true">01</span>
+                </article>
+
+                <article class="project">
+                  <div class="project-info">
+                    <span class="project-index">_02</span>
+                    <h3>Dev Burger</h3>
+                    <p class="project-kind">Sistema de pedidos</p>
+                    <p class="project-desc">
+                      Um sistema completo para pedidos online de uma hamburgueria.
+                    </p>
+                    <ul class="chips">
+                      <li>HTML</li>
+                      <li>Tailwind CSS</li>
+                      <li>JavaScript</li>
+                    </ul>
+                    <div class="project-links">
+                      <a href="https://luizsobraldev.github.io/cardapio-hamburgueria/" target="_blank" rel="noopener noreferrer">Ver projeto <svg class="icon"><use href="#i-arrow" /></svg></a>
+                      <a href="https://github.com/luizsobraldev/cardapio-hamburgueria" target="_blank" rel="noopener noreferrer">Código <svg class="icon"><use href="#i-arrow" /></svg></a>
+                    </div>
+                  </div>
+                  <a class="browser" href="https://luizsobraldev.github.io/cardapio-hamburgueria/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Dev Burger">
+                    <span class="browser-bar"><i></i><i></i><span>cardapio-hamburgueria</span></span>
+                    <img src="./assets/images/dev-burger.jpg" alt="Tela do cardápio da hamburgueria Dev Burger" width="1280" height="788" loading="lazy" />
+                  </a>
+                  <span class="project-ghost" aria-hidden="true">02</span>
+                </article>
+
+                <article class="project">
+                  <div class="project-info">
+                    <span class="project-index">_03</span>
+                    <h3>Travelgram</h3>
+                    <p class="project-kind">Rede social de viagens</p>
+                    <p class="project-desc">
+                      Rede social onde as pessoas mostram os registros de suas
+                      viagens pelo mundo.
+                    </p>
+                    <ul class="chips">
+                      <li>HTML</li>
+                      <li>CSS</li>
+                    </ul>
+                    <div class="project-links">
+                      <a href="https://luizsobraldev.github.io/projeto-travelgram/" target="_blank" rel="noopener noreferrer">Ver projeto <svg class="icon"><use href="#i-arrow" /></svg></a>
+                      <a href="https://github.com/luizsobraldev/projeto-travelgram" target="_blank" rel="noopener noreferrer">Código <svg class="icon"><use href="#i-arrow" /></svg></a>
+                    </div>
+                  </div>
+                  <a class="browser" href="https://luizsobraldev.github.io/projeto-travelgram/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Travelgram">
+                    <span class="browser-bar"><i></i><i></i><span>projeto-travelgram</span></span>
+                    <img src="./assets/images/Thumbnail_Project-01.png" alt="Tela de perfil da rede social Travelgram" width="556" height="284" loading="lazy" />
+                  </a>
+                  <span class="project-ghost" aria-hidden="true">03</span>
+                </article>
+
+                <article class="project">
+                  <div class="project-info">
+                    <span class="project-index">_04</span>
+                    <h3>Tech News</h3>
+                    <p class="project-kind">Portal de notícias</p>
+                    <p class="project-desc">
+                      Homepage de um portal de notícias sobre a área de tecnologia.
+                    </p>
+                    <ul class="chips">
+                      <li>HTML</li>
+                      <li>CSS</li>
+                    </ul>
+                    <div class="project-links">
+                      <a href="https://luizsobraldev.github.io/projeto-portal-noticias/" target="_blank" rel="noopener noreferrer">Ver projeto <svg class="icon"><use href="#i-arrow" /></svg></a>
+                      <a href="https://github.com/luizsobraldev/projeto-portal-noticias" target="_blank" rel="noopener noreferrer">Código <svg class="icon"><use href="#i-arrow" /></svg></a>
+                    </div>
+                  </div>
+                  <a class="browser" href="https://luizsobraldev.github.io/projeto-portal-noticias/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Tech News">
+                    <span class="browser-bar"><i></i><i></i><span>projeto-portal-noticias</span></span>
+                    <img src="./assets/images/Thumbnail_Project-02.png" alt="Homepage do portal Tech News" width="556" height="284" loading="lazy" />
+                  </a>
+                  <span class="project-ghost" aria-hidden="true">04</span>
+                </article>
+
+                <article class="project">
+                  <div class="project-info">
+                    <span class="project-index">_05</span>
+                    <h3>Formulário de matrícula</h3>
+                    <p class="project-kind">Formulário online</p>
+                    <p class="project-desc">
+                      Formulário de matrícula online para escolas de educação
+                      infantil.
+                    </p>
+                    <ul class="chips">
+                      <li>HTML</li>
+                      <li>CSS</li>
+                    </ul>
+                    <div class="project-links">
+                      <a href="https://luizsobraldev.github.io/formulario-matricula/" target="_blank" rel="noopener noreferrer">Ver projeto <svg class="icon"><use href="#i-arrow" /></svg></a>
+                      <a href="https://github.com/luizsobraldev/formulario-matricula" target="_blank" rel="noopener noreferrer">Código <svg class="icon"><use href="#i-arrow" /></svg></a>
+                    </div>
+                  </div>
+                  <a class="browser" href="https://luizsobraldev.github.io/formulario-matricula/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Formulário de matrícula">
+                    <span class="browser-bar"><i></i><i></i><span>formulario-matricula</span></span>
+                    <img src="./assets/images/formulario.jpg" alt="Tela do formulário de matrícula escolar" width="1095" height="641" loading="lazy" />
+                  </a>
+                  <span class="project-ghost" aria-hidden="true">05</span>
+                </article>
+
+                <article class="project">
+                  <div class="project-info">
+                    <span class="project-index">_06</span>
+                    <h3>Página de turismo</h3>
+                    <p class="project-kind">Site informativo</p>
+                    <p class="project-desc">
+                      Página com as principais informações para quem quer viajar
+                      para Busan.
+                    </p>
+                    <ul class="chips">
+                      <li>HTML</li>
+                      <li>CSS</li>
+                    </ul>
+                    <div class="project-links">
+                      <a href="https://luizsobraldev.github.io/projeto-local-turistico/" target="_blank" rel="noopener noreferrer">Ver projeto <svg class="icon"><use href="#i-arrow" /></svg></a>
+                      <a href="https://github.com/luizsobraldev/projeto-local-turistico" target="_blank" rel="noopener noreferrer">Código <svg class="icon"><use href="#i-arrow" /></svg></a>
+                    </div>
+                  </div>
+                  <a class="browser" href="https://luizsobraldev.github.io/projeto-local-turistico/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Página de turismo">
+                    <span class="browser-bar"><i></i><i></i><span>projeto-local-turistico</span></span>
+                    <img src="./assets/images/Thumbnail_Project-06.png" alt="Página de turismo sobre Busan" width="556" height="284" loading="lazy" />
+                  </a>
+                  <span class="project-ghost" aria-hidden="true">06</span>
+                </article>
+
+                <article class="project">
+                  <div class="project-info">
+                    <span class="project-index">_07</span>
+                    <h3>Página de receita</h3>
+                    <p class="project-kind">Página de conteúdo</p>
+                    <p class="project-desc">
+                      Página com o passo a passo de uma receita para cupcakes.
+                    </p>
+                    <ul class="chips">
+                      <li>HTML</li>
+                      <li>CSS</li>
+                    </ul>
+                    <div class="project-links">
+                      <a href="https://luizsobraldev.github.io/projeto-receita/" target="_blank" rel="noopener noreferrer">Ver projeto <svg class="icon"><use href="#i-arrow" /></svg></a>
+                      <a href="https://github.com/luizsobraldev/projeto-receita" target="_blank" rel="noopener noreferrer">Código <svg class="icon"><use href="#i-arrow" /></svg></a>
+                    </div>
+                  </div>
+                  <a class="browser" href="https://luizsobraldev.github.io/projeto-receita/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Página de receita">
+                    <span class="browser-bar"><i></i><i></i><span>projeto-receita</span></span>
+                    <img src="./assets/images/Thumbnail_Project-03.png" alt="Página com receita de cupcakes" width="556" height="284" loading="lazy" />
+                  </a>
+                  <span class="project-ghost" aria-hidden="true">07</span>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        
+
+        
+
+        <section class="contact reveal" id="contato">
+          <div class="contact-intro">
+            <p class="stack-title">{ CONTATO }<span class="cursor">_</span></p>
+            <h2>Gostou do meu trabalho?</h2>
+            <p>Entre em contato ou acompanhe as minhas redes sociais.</p>
+            <a class="btn btn-primary" href="mailto:luizsobraldev@gmail.com">Enviar e-mail</a>
+          </div>
+          <ul class="contact-list">
+            <li><a href="https://www.linkedin.com/in/luiz-sobral-dev/" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="icon"><use href="#i-arrow" /></svg></a></li>
+            <li><a href="https://www.instagram.com/luizsobral_/" target="_blank" rel="noopener noreferrer">Instagram <svg class="icon"><use href="#i-arrow" /></svg></a></li>
+            <li><a href="https://github.com/LuizSobraldev" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon"><use href="#i-arrow" /></svg></a></li>
+            <li><a href="./docs/Curriculo-LuizSobral.pdf" download="Curriculo_LuizSobral">Baixar currículo <svg class="icon"><use href="#i-arrow" /></svg></a></li>
+          </ul>
+        </section>
       </div>
-    </section>
+    </main>
 
-    <section class="services">
-      <div class="info">
-        <h3>Meus serviços</h3>
-        <h2>Como posso ajudar o seu negócio</h2>
+    <div class="cmd-strip marquee" data-marquee aria-hidden="true">
+      <div class="marquee-track slow">
+        <ul class="marquee-group">
+          <li><b>$</b> git clone github.com/LuizSobraldev</li>
+          <li><b>$</b> whoami</li>
+          <li><b>$</b> npm run dev</li>
+        </ul>
       </div>
+    </div>
 
-      <div class="negocios">
-        <article>
-          <img src="./assets/icons/Devices.svg" alt="" />
-
-          <h4>Websites e Aplicativos</h4>
-          <p>Desenvolvimento de interfaces</p>
-        </article>
-
-        <article>
-          <img src="./assets/icons/HardDrives.svg" alt="" />
-
-          <h4>Desenvolvimento Escalável</h4>
-          <p>Sistemas conectados</p>
-        </article>
-
-        <article>
-          <img src="./assets/icons/Infinity.svg" alt="" />
-
-          <h4>Experiências Interativas</h4>
-          <p>Interfaces animadas</p>
-        </article>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#home">
+            <span class="brand-mark" aria-hidden="true">LS</span>
+            <span class="brand-name">Luiz Sobral</span>
+          </a>
+          <p>Qualidade e desenvolvimento de software.</p>
+        </div>
+        <div>
+          <h2>NAVEGAÇÃO</h2>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#experiencia">Experiência</a></li>
+            <li><a href="#projetos">Projetos</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>SOCIAIS</h2>
+          <ul>
+            <li><a href="https://github.com/LuizSobraldev" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/luiz-sobral-dev/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="https://www.instagram.com/luizsobral_/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>CONTATO</h2>
+          <ul>
+            <li><a href="mailto:luizsobraldev@gmail.com">luizsobraldev@gmail.com</a></li>
+            <li>Recife, PE</li>
+          </ul>
+        </div>
       </div>
-    </section>
-
-    <section class="contacts">
-      <div class="social-info">
-        <h4>Contato</h4>
-        <h3>Gostou do meu trabalho?</h3>
-
-        <p>Entre em contato ou acompanhe as minhas redes sociais!</p>
-      </div>
-
-      <div class="social-media">
-        <a href="https://www.linkedin.com/in/luiz-sobral-dev/" target="_blank">
-          <img src="./assets/icons/LinkedinLogo.svg" alt="" />
-
-          <p>Linkedin</p>
-
-          <img class="arrow" src="./assets/icons/ArrowUpRight.svg" alt="" />
-        </a>
-
-        <a href="https://www.instagram.com/luizsobral_/" target="_blank">
-          <img src="./assets/icons/InstagramLogo.svg" alt="" />
-
-          <p>Instagram</p>
-
-          <img class="arrow" src="./assets/icons/ArrowUpRight.svg" alt="" />
-        </a>
-
-        <a href="https://github.com/LuizSobraldev" target="_blank">
-          <img src="./assets/icons/GithubLogo.svg" alt="" />
-
-          <p>GitHub</p>
-
-          <img class="arrow" src="./assets/icons/ArrowUpRight.svg" alt="" />
-        </a>
-
-        <a href="mailto:luizsobraldev@gmail.com" target="_blank">
-          <img src="./assets/icons/EnvelopeSimple.svg" alt="" />
-
-          <p>E-mail</p>
-
-          <img class="arrow" src="./assets/icons/ArrowUpRight.svg" alt="" />
-        </a>
-
-        <a
-          href="./docs/Curriculo-LuizSobral.pdf"
-          download="Curriculo_LuizSobral"
-        >
-          <img src="./assets/icons/cv.png" alt="" />
-
-          <p>Baixar Currículo</p>
-
-          <img class="arrow" src="./assets/icons/ArrowUpRight.svg" alt="" />
-        </a>
-      </div>
-    </section>
-
-    <footer>
-      <p>luizsobraldev © 2024</p>
+      <p class="container copyright">© <span id="year">2026</span> Luiz Sobral / Todos os direitos reservados</p>
     </footer>
-    <script src="./js/particles.js"></script>
+
+    <!-- Barra de status no estilo editor de código -->
+    <div class="statusbar" aria-hidden="true">
+      <div>
+        <span class="sb-branch"><svg class="icon"><use href="#i-branch" /></svg>main</span>
+        <span class="sb-sep"></span>
+        <span><svg class="icon"><use href="#i-check" /></svg>0</span>
+        <span class="sb-sep sb-opt"></span>
+        <span class="sb-opt">Terminal</span>
+      </div>
+      <div>
+        <span class="sb-opt">HTML · CSS · JS</span>
+        <span class="sb-sep sb-opt"></span>
+        <span class="sb-opt">UTF-8</span>
+        <span class="sb-sep sb-opt"></span>
+        <span><svg class="icon sb-ok"><use href="#i-check" /></svg>Prettier</span>
+        <span class="sb-sep"></span>
+        <a href="#home" tabindex="-1"><svg class="icon"><use href="#i-up" /></svg></a>
+      </div>
+    </div>
+
+    <dialog class="palette" id="palette" aria-label="Pesquisar no site">
+      <div class="palette-search">
+        <svg class="icon" aria-hidden="true"><use href="#i-search" /></svg>
+        <input
+          id="palette-input"
+          type="text"
+          placeholder="Busque projetos, tecnologias ou seções…"
+          aria-label="Pesquisar"
+          role="combobox"
+          aria-expanded="true"
+          aria-controls="palette-list"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <kbd>Esc</kbd>
+      </div>
+      <div class="palette-list" id="palette-list" role="listbox" aria-label="Resultados"></div>
+      <p class="palette-empty" id="palette-empty" hidden>Nada encontrado.</p>
+      <p class="palette-hint" aria-hidden="true">
+        <span><kbd>↑</kbd> <kbd>↓</kbd> navegar</span>
+        <span><kbd>Enter</kbd> abrir</span>
+      </p>
+    </dialog>
+
+    <script src="./js/main.js"></script>
   </body>
 </html>
