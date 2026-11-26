@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace">
+  <rect width="1200" height="720" fill="#0b0f0a"/>
+  <rect x="0" y="0" width="1200" height="64" fill="#111710"/>
+  <text x="40" y="41" font-size="22" fill="#b4f03c" font-weight="700">POST</text>
+  <text x="112" y="41" font-size="22" fill="#e8efe0">/buscar</text>
+  <text x="1160" y="41" font-size="18" fill="#7f8c76" text-anchor="end">200 OK · application/json</text>
+
+  <g font-size="22">
+    <text x="40" y="118" fill="#7f8c76"># corpo enviado pelo n8n</text>
+    <text x="40" y="156" fill="#e8efe0">{ <tspan fill="#cfe8a9">"termo"</tspan>: <tspan fill="#f2c879">"PlayStation 5"</tspan>, <tspan fill="#cfe8a9">"limite_resultado"</tspan>: <tspan fill="#b4f03c">10</tspan> }</text>
+
+    <text x="40" y="226" fill="#7f8c76"># resposta da API</text>
+    <text x="40" y="264" fill="#e8efe0">{</text>
+    <text x="72" y="300" fill="#cfe8a9">"termo"<tspan fill="#e8efe0">: </tspan><tspan fill="#f2c879">"PlayStation 5"</tspan><tspan fill="#e8efe0">,</tspan></text>
+    <text x="72" y="336" fill="#cfe8a9">"marketplace"<tspan fill="#e8efe0">: </tspan><tspan fill="#f2c879">"Mercado Livre"</tspan><tspan fill="#e8efe0">,</tspan></text>
+    <text x="72" y="372" fill="#cfe8a9">"resultados"<tspan fill="#e8efe0">: [{</tspan></text>
+    <text x="104" y="408" fill="#cfe8a9">"produto"<tspan fill="#e8efe0">: </tspan><tspan fill="#f2c879">"Console PlayStation 5 Slim Digital"</tspan><tspan fill="#e8efe0">,</tspan></text>
+    <text x="104" y="444" fill="#cfe8a9">"preco"<tspan fill="#e8efe0">: </tspan><tspan fill="#b4f03c">3998.07</tspan><tspan fill="#e8efe0">,</tspan></text>
+    <text x="104" y="480" fill="#cfe8a9">"preco_original"<tspan fill="#e8efe0">: </tspan><tspan fill="#b4f03c">4599.90</tspan><tspan fill="#e8efe0">,</tspan></text>
+    <text x="104" y="516" fill="#cfe8a9">"disponivel"<tspan fill="#e8efe0">: </tspan><tspan fill="#b4f03c">true</tspan></text>
+    <text x="72" y="552" fill="#e8efe0">}]</text>
+    <text x="40" y="588" fill="#e8efe0">}</text>
+  </g>
+
+  <rect x="0" y="632" width="1200" height="88" fill="#111710"/>
+  <text x="40" y="684" font-size="20" fill="#7f8c76">Sheets</text>
+  <text x="132" y="684" font-size="20" fill="#b4f03c">→</text>
+  <text x="168" y="684" font-size="20" fill="#e8efe0">n8n</text>
+  <text x="222" y="684" font-size="20" fill="#b4f03c">→</text>
+  <text x="258" y="684" font-size="20" fill="#e8efe0">FastAPI</text>
+  <text x="358" y="684" font-size="20" fill="#b4f03c">→</text>
+  <text x="394" y="684" font-size="20" fill="#7f8c76">Telegram</text>
+  <text x="1160" y="684" font-size="20" fill="#b4f03c" text-anchor="end">pytest · 90+ passed</text>
+</svg>
