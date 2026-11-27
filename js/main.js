@@ -51,16 +51,15 @@ setInterval(atualizarRelogio, 15000);
 $("#year").textContent = new Date().getFullYear();
 
 /* ---- Tempo de experiência: conta sozinho desde o início na MV (04/08/2025) ----
-   Segue a regra do LinkedIn: o mês de início já conta como um mês inteiro,
-   então o número sobe todo dia 1º. */
+   Conta só meses completos: um mês fecha a cada dia 4 (dia do início). */
 const INICIO_XP = new Date(2025, 7, 4);
 
 function atualizarExperiencia() {
   const hoje = new Date();
   const total =
     (hoje.getFullYear() - INICIO_XP.getFullYear()) * 12 +
-    (hoje.getMonth() - INICIO_XP.getMonth()) +
-    1;
+    (hoje.getMonth() - INICIO_XP.getMonth()) -
+    (hoje.getDate() < INICIO_XP.getDate() ? 1 : 0);
   const anos = Math.floor(total / 12);
   const meses = total % 12;
   const nomeAno = anos === 1 ? "ano" : "anos";
